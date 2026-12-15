@@ -1,9 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using WebStock_NET5.DAL;
 using static WebStock_NET5.Common;
 
@@ -22,12 +18,8 @@ namespace WebStock_NET5.Controllers
         [HttpPost]
         public JsonResult ComputeStockAvg()
         {
-            bool status = true;
-            string msg = "";
-
-            status = _IStockComputeDAL.stockAvgStatistics();
-            msg = status ? "計算成功!" : "計算失敗!";
-
+            bool status = _IStockComputeDAL.stockAvgStatistics();
+            string msg = status ? "計算成功!" : "計算失敗!";
             return new JsonResult(new Results<DBNull>
             {
                 Success = status,
@@ -40,12 +32,8 @@ namespace WebStock_NET5.Controllers
         [HttpPost]
         public JsonResult ComputeStockNow()
         {
-            bool status = true;
-            string msg = "";
-
-            status = _IStockComputeDAL.stockNowsStatistics();
-            msg = status ? "計算成功!" : "計算失敗!";
-
+            bool status = _IStockComputeDAL.stockNowsStatistics();
+            string msg = status ? "計算成功!" : "計算失敗!";
             return new JsonResult(new Results<DBNull>
             {
                 Success = status,

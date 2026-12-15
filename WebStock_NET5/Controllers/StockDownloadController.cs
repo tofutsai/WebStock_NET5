@@ -1,8 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using WebStock_NET5.DAL;
@@ -26,9 +23,8 @@ namespace WebStock_NET5.Controllers
         [HttpPost]
         public async Task<JsonResult> DownloadStockData()
         {
-            bool status = true;
             string msg = "";
-
+            bool status;
             try
             {
                 DateTime date = _IStockSysConfigDAL.GetsysConfigstockUpdate();
@@ -65,8 +61,8 @@ namespace WebStock_NET5.Controllers
         [HttpPost]
         public async Task<JsonResult> DownloadOtcData()
         {
-            bool status = true;
             string msg = "";
+            bool status;
             try
             {
                 DateTime date = _IStockSysConfigDAL.GetsysConfigotcUpdate();

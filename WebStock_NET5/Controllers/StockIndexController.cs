@@ -1,10 +1,10 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using WebStock_NET5.DB;
-using WebStock_NET5.DAL;
-using WebStock_NET5.DTO;
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using System;
+using WebStock_NET5.DAL;
+using WebStock_NET5.DB;
+using WebStock_NET5.DTO;
 using static WebStock_NET5.Common;
 
 namespace NetCore.Controllers
@@ -68,23 +68,22 @@ namespace NetCore.Controllers
         [HttpPost]
         public JsonResult Create(stockIndex f)
         {
-            bool status = true;
             bool check = true;
             string msg = "";
 
-            if (string.IsNullOrEmpty(f.type))
+            if (string.IsNullOrWhiteSpace(f.type))
             {
                 check = false;
             }
-            if (string.IsNullOrEmpty(f.category))
+            if (string.IsNullOrWhiteSpace(f.category))
             {
                 check = false;
             }
-            if (string.IsNullOrEmpty(f.code))
+            if (string.IsNullOrWhiteSpace(f.code))
             {
                 check = false;
             }
-            if (string.IsNullOrEmpty(f.category))
+            if (string.IsNullOrWhiteSpace(f.category))
             {
                 check = false;
             }
@@ -92,11 +91,8 @@ namespace NetCore.Controllers
             {
                 check = false;
             }
-            if (f.isEnable == null)
-            {
-                check = false;
-            }
 
+            bool status;
             if (check)
             {
                 stockIndex stockIndex = new stockIndex();
@@ -136,27 +132,23 @@ namespace NetCore.Controllers
             {
                 check = false;
             }
-            if (string.IsNullOrEmpty(f.type))
+            if (string.IsNullOrWhiteSpace(f.type))
             {
                 check = false;
             }
-            if (string.IsNullOrEmpty(f.category))
+            if (string.IsNullOrWhiteSpace(f.category))
             {
                 check = false;
             }
-            if (string.IsNullOrEmpty(f.code))
+            if (string.IsNullOrWhiteSpace(f.code))
             {
                 check = false;
             }
-            if (string.IsNullOrEmpty(f.category))
+            if (string.IsNullOrWhiteSpace(f.category))
             {
                 check = false;
             }
             if (f.dataDate == DateTime.MinValue)
-            {
-                check = false;
-            }
-            if (f.isEnable == null)
             {
                 check = false;
             }

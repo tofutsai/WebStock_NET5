@@ -1,9 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using WebStock_NET5.DAL;
 using static WebStock_NET5.Common;
 
@@ -22,19 +18,18 @@ namespace WebStock_NET5.Controllers
         [HttpPost]
         public JsonResult Create(EditMemo editMemo)
         {
-            bool status = true;
             bool check = true;
-            string msg = "";
-
-            if (string.IsNullOrEmpty(editMemo.type))
+            if (string.IsNullOrWhiteSpace(editMemo.type))
             {
                 check = false;
             }
-            if (string.IsNullOrEmpty(editMemo.codes))
+            if (string.IsNullOrWhiteSpace(editMemo.codes))
             {
                 check = false;
             }
 
+            bool status;
+            string msg;
             if (check)
             {
                 status = _IStockMemoDAL.Create(editMemo.type, editMemo.codes, editMemo.memoContent);

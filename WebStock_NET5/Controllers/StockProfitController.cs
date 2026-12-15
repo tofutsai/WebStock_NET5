@@ -1,9 +1,7 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
 using WebStock_NET5.DAL;
 using WebStock_NET5.DB;
 using WebStock_NET5.DTO;
@@ -23,14 +21,13 @@ namespace WebStock_NET5.Controllers
 
         public JsonResult Read(FormSearch f)
         {
-            bool status = true;
             bool check = true;
             List<StockProfitDTO> data = null;
-            string msg = "";
-
             if (f.operId == 0)
             { check = false; }
 
+            bool status;
+            string msg;
             if (check)
             {
                 data = _IStockProfitDAL.Read(f);
@@ -55,14 +52,13 @@ namespace WebStock_NET5.Controllers
         [HttpPost]
         public JsonResult Create(stockProfit f)
         {
-            bool status = true;
             bool check = true;
-            string msg = "";
-
-            if(f.operId == 0 || string.IsNullOrEmpty(f.code) || f.buyPrice == 0 || f.buyShares == 0)
+            if (f.operId == 0 || string.IsNullOrEmpty(f.code) || f.buyPrice == 0 || f.buyShares == 0)
             {
                 check = false;
             }
+            bool status;
+            string msg;
             if (check)
             {
                 status = _IStockProfitDAL.Create(f);
@@ -86,15 +82,14 @@ namespace WebStock_NET5.Controllers
         [HttpPost]
         public JsonResult Delete(stockProfit f)
         {
-            bool status = true;
             bool check = true;
-            string msg = "";
-
             if (f.id == 0)
             {
                 check = false;
             }
 
+            bool status;
+            string msg;
             if (check)
             {
                 status = _IStockProfitDAL.Delete(f.id);
