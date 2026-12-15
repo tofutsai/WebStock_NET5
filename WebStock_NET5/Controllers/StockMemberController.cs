@@ -1,9 +1,6 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using WebStock_NET5.DAL;
 using WebStock_NET5.DB;
 using static WebStock_NET5.Common;
@@ -20,21 +17,22 @@ namespace WebStock_NET5.Controllers
             _IStockMemberDAL = stockMemberDAL;
         }
 
+        [AllowAnonymous]
         [HttpPost]
         public JsonResult Login(member f)
         {
-            bool status = true;
             bool check = true;
             UserInfo data = null;
-            string msg = "";
-            if (string.IsNullOrEmpty(f.account))
+            if (string.IsNullOrWhiteSpace(f.account))
             {
                 check = false;
             }
-            if (string.IsNullOrEmpty(f.password))
+            if (string.IsNullOrWhiteSpace(f.password))
             {
                 check = false;
             }
+            bool status;
+            string msg;
             if (check)
             {
                 member member = _IStockMemberDAL.Login(f);
@@ -57,7 +55,7 @@ namespace WebStock_NET5.Controllers
                 }
 
                 status = data != null ? true : false;
-                msg = status ? "登入成功!" : "登入失敗!";   
+                msg = status ? "登入成功!" : "登入失敗!";
             }
             else
             {
@@ -73,21 +71,22 @@ namespace WebStock_NET5.Controllers
             });
         }
 
+        [AllowAnonymous]
         [HttpPost]
         public JsonResult Register(member f)
         {
             bool status = true;
             bool check = true;
             string msg = "";
-            if (string.IsNullOrEmpty(f.account))
+            if (string.IsNullOrWhiteSpace(f.account))
             {
                 check = false;
             }
-            if (string.IsNullOrEmpty(f.password))
+            if (string.IsNullOrWhiteSpace(f.password))
             {
                 check = false;
             }
-            if (string.IsNullOrEmpty(f.name))
+            if (string.IsNullOrWhiteSpace(f.name))
             {
                 check = false;
             }
@@ -118,15 +117,15 @@ namespace WebStock_NET5.Controllers
             bool status = true;
             bool check = true;
             string msg = "";
-            if (string.IsNullOrEmpty(editPas.oldPassword))
+            if (string.IsNullOrWhiteSpace(editPas.oldPassword))
             {
                 check = false;
             }
-            if (string.IsNullOrEmpty(editPas.newPassword))
+            if (string.IsNullOrWhiteSpace(editPas.newPassword))
             {
                 check = false;
             }
-            if (string.IsNullOrEmpty(editPas.newPasswordCheck))
+            if (string.IsNullOrWhiteSpace(editPas.newPasswordCheck))
             {
                 check = false;
             }

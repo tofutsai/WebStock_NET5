@@ -1,9 +1,7 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
 using WebStock_NET5.DAL;
 using WebStock_NET5.DTO;
 using static WebStock_NET5.Common;
@@ -24,11 +22,8 @@ namespace WebStock_NET5.Controllers
         [HttpPost]
         public JsonResult Read(FormSearch f)
         {
-            bool status = true;
             bool check = true;
             List<StockDataDTO> data = null;
-            string msg = "";
-            
             if (string.IsNullOrEmpty(f.code))
             {
                 check = false;
@@ -37,6 +32,8 @@ namespace WebStock_NET5.Controllers
             {
                 check = false;
             }
+            bool status;
+            string msg;
             if (check)
             {
                 data = _StockDataDAL.Read(f);
